@@ -29,6 +29,10 @@ Short training-loop checks on **synthetic inputs** measured throughput on one GP
 
 These checks establish that the training loop runs. Full training and listening tests are still ahead.
 
+### Compiler pilot
+
+Two independent A100 trials compared CloudRift’s Emmy 0.3.27 with eager PyTorch on isolated operations using random inputs. In BF16, SiLU gating took 82–88 microseconds with Emmy and about 95 with PyTorch. RMS normalization took 83–92 microseconds with Emmy and 15–16 with PyTorch. These forward-pass results show why each operation needs testing before estimating any effect on a full training run.
+
 ---
 
 This repository is a project overview. The implementation, model weights and music collection remain private.
